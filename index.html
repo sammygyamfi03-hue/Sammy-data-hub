@@ -1,98 +1,140 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sammy's Data Hub</title>
-    <style>
-        body { font-family: Arial, sans-serif; background-color: #f4f4f9; margin: 0; padding: 20px; text-align: center; }
-        .header { font-size: 24px; font-weight: bold; color: #333; margin-bottom: 5px; }
-        .sub-header { font-size: 14px; color: #666; margin-bottom: 20px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 15px; max-width: 600px; margin: 0 auto; }
-        .card { background: #fff; padding: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); display: flex; flex-direction: column; justify-content: space-between; align-items: center; }
-        .size { font-size: 18px; font-weight: bold; color: #333; margin-bottom: 5px; }
-        .price { font-size: 14px; color: #2e7d32; font-weight: bold; margin-bottom: 10px; }
-        .buy-btn { background: #28a745; color: white; padding: 8px 12px; border-radius: 5px; text-decoration: none; font-size: 14px; font-weight: bold; width: 100%; box-sizing: border-box; display: inline-block; }
-        .buy-btn:hover { background: #218838; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sammy's Data Hub</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; padding: 20px; text-align: center; }
+    .container { max-width: 720px; margin: 0 auto; }
+    h1 { margin-bottom: 4px; color: #222; }
+    p.subtitle { color: #666; margin-top: 0; margin-bottom: 20px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+    .card { background: #fff; padding: 16px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .card h2 { margin: 0; font-size: 20px; }
+    .price { color: #444; margin: 6px 0 12px; }
+    button { background: #1e9e5a; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: bold; width: 100%; }
+    button:hover { background: #178048; }
+
+    /* Modal */
+    .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; padding: 16px; }
+    .modal { background: #fff; padding: 20px; border-radius: 10px; width: 100%; max-width: 340px; text-align: left; }
+    .modal h3 { margin-top: 0; }
+    .modal label { display: block; margin-top: 10px; font-weight: bold; font-size: 14px; }
+    .modal input, .modal select { width: 100%; padding: 10px; margin-top: 4px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; font-size: 15px; }
+    .modal-actions { display: flex; gap: 8px; margin-top: 16px; }
+    .cancel-btn { background: #ccc; color: #222; }
+  </style>
 </head>
 <body>
+  <div class="container">
+    <h1>Sammy's Data Hub</h1>
+    <p class="subtitle">Select your bundle size</p>
 
-    <div class="header">Sammy's Data Hub</div>
-    <div class="sub-header">Select your network and bundle size</div>
+    <div class="grid" id="bundleGrid"></div>
+  </div>
 
-    <div class="grid">
-        <div class="card">
-            <div>
-                <div class="size">1GB</div>
-                <div class="price">GHS 5.50</div>
-            </div>
-            <a href="https://paystack.shop/pay/bpj11549fg" class="buy-btn">Buy 1GB</a>
-        </div>
-        <div class="card">
-            <div>
-                <div class="size">2GB</div>
-                <div class="price">GHS 11.00</div>
-            </div>
-            <a href="https://paystack.shop/pay/03wg8tv8in" class="buy-btn">Buy 2GB</a>
-        </div>
-        <div class="card">
-            <div>
-                <div class="size">3GB</div>
-                <div class="price">GHS 16.50</div>
-            </div>
-            <a href="https://paystack.shop/pay/90s3r82oh7" class="buy-btn">Buy 3GB</a>
-        </div>
-        <div class="card">
-            <div>
-                <div class="size">4GB</div>
-                <div class="price">GHS 22.00</div>
-            </div>
-            <a href="https://paystack.shop/pay/18aysl7gop" class="buy-btn">Buy 4GB</a>
-        </div>
-        <div class="card">
-            <div>
-                <div class="size">5GB</div>
-                <div class="price">GHS 27.50</div>
-            </div>
-            <a href="https://paystack.shop/pay/6q6ha3cpua" class="buy-btn">Buy 5GB</a>
-        </div>
-        <div class="card">
-            <div>
-                <div class="size">6GB</div>
-                <div class="price">GHS 33.00</div>
-            </div>
-            <a href="https://paystack.shop/pay/hf6eceq7ex" class="buy-btn">Buy 6GB</a>
-        </div>
-        <div class="card">
-            <div>
-                <div class="size">7GB</div>
-                <div class="price">GHS 38.50</div>
-            </div>
-            <a href="https://paystack.shop/pay/84nthimho0" class="buy-btn">Buy 7GB</a>
-        </div>
-        <div class="card">
-            <div>
-                <div class="size">8GB</div>
-                <div class="price">GHS 44.00</div>
-            </div>
-            <a href="https://paystack.shop/pay/vw5p3b-p8v" class="buy-btn">Buy 8GB</a>
-        </div>
-        <div class="card">
-            <div>
-                <div class="size">9GB</div>
-                <div class="price">GHS 49.50</div>
-            </div>
-            <a href="https://paystack.shop/pay/1m2q3jflfe" class="buy-btn">Buy 9GB</a>
-        </div>
-        <div class="card">
-            <div>
-                <div class="size">10GB</div>
-                <div class="price">GHS 55.00</div>
-            </div>
-            <a href="https://paystack.shop/pay/rnmbph8kz6" class="buy-btn">Buy 10GB</a>
-        </div>
+  <!-- Minimal Checkout Modal (Network + Phone ONLY) -->
+  <div class="modal-bg" id="checkoutModal">
+    <div class="modal">
+      <h3 id="modalTitle">Buy Data Bundle</h3>
+      <label for="network">Network</label>
+      <select id="network">
+        <option value="MTN">MTN</option>
+        <option value="Telecel">Telecel</option>
+        <option value="AT">AirtelTigo (AT)</option>
+      </select>
+
+      <label for="phone">Recipient Phone Number</label>
+      <input type="tel" id="phone" placeholder="e.g. 0531713712" maxlength="10" required />
+
+      <div class="modal-actions">
+        <button type="button" class="cancel-btn" onclick="closeModal()">Cancel</button>
+        <button type="button" id="payBtn" onclick="startPayment()">Pay Now</button>
+      </div>
     </div>
+  </div>
 
+  <script>
+    const WORKER_URL = "https://sammy-data-api.sammygyamfi03.workers.dev/init-payment";
+    const FALLBACK_EMAIL = "sammygyamfi03@gmail.com"; // Hidden from customer; satisfies Paystack API
+
+    const bundles = [
+      { size: "1GB", price: 5.50 },
+      { size: "2GB", price: 11.00 },
+      { size: "3GB", price: 16.50 },
+      { size: "4GB", price: 22.00 },
+      { size: "5GB", price: 27.50 },
+      { size: "6GB", price: 33.00 },
+      { size: "7GB", price: 38.50 },
+      { size: "8GB", price: 44.00 },
+      { size: "9GB", price: 49.50 },
+      { size: "10GB", price: 55.00 }
+    ];
+
+    let selectedBundle = null;
+    const grid = document.getElementById("bundleGrid");
+
+    bundles.forEach(b => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `
+        <h2>${b.size}</h2>
+        <div class="price">GHS ${b.price.toFixed(2)}</div>
+        <button onclick="openModal('${b.size}', ${b.price})">Buy ${b.size}</button>
+      `;
+      grid.appendChild(card);
+    });
+
+    function openModal(size, price) {
+      selectedBundle = { size, price };
+      document.getElementById("modalTitle").textContent = ${size} — GHS ${price.toFixed(2)};
+      document.getElementById("checkoutModal").style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("checkoutModal").style.display = "none";
+    }
+
+    async function startPayment() {
+      const network = document.getElementById("network").value;
+      const phone = document.getElementById("phone").value.trim();
+      const payBtn = document.getElementById("payBtn");
+
+      if (!/^0\d{9}$/.test(phone)) {
+        alert("Please enter a valid 10-digit Ghana phone number.");
+        return;
+      }
+
+      payBtn.disabled = true;
+      payBtn.textContent = "Processing...";
+
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            email: FALLBACK_EMAIL,
+            amount: selectedBundle.price,
+            bundle: selectedBundle.size,
+            network,
+            phone
+          })
+        });
+
+        const data = await res.json();
+        if (data.authorization_url) {
+          window.location.href = data.authorization_url;
+        } else {
+          alert(data.error || "Could not start payment. Try again.");
+        }
+      } catch (err) {
+        alert("Network error. Please try again.");
+      } finally {
+        payBtn.disabled = false;
+        payBtn.textContent = "Pay Now";
+      }
+    }
+  </script>
 </body>
 </html>
