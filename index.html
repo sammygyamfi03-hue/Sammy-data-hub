@@ -16,7 +16,6 @@
     button { background: #1e9e5a; color: #fff; border: none; padding: 10px 16px; border-radius: 6px; cursor: pointer; font-weight: bold; width: 100%; }
     button:hover { background: #178048; }
 
-    /* Modal */
     .modal-bg { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; padding: 16px; }
     .modal { background: #fff; padding: 20px; border-radius: 10px; width: 100%; max-width: 340px; text-align: left; }
     .modal h3 { margin-top: 0; }
@@ -31,10 +30,20 @@
     <h1>Sammy's Data Hub</h1>
     <p class="subtitle">Select your bundle size</p>
 
-    <div class="grid" id="bundleGrid"></div>
+    <div class="grid" id="bundleGrid">
+      <div class="card"><h2>1GB</h2><div class="price">GHS 5.50</div><button onclick="openModal('1GB', 5.50)">Buy 1GB</button></div>
+      <div class="card"><h2>2GB</h2><div class="price">GHS 11.00</div><button onclick="openModal('2GB', 11.00)">Buy 2GB</button></div>
+      <div class="card"><h2>3GB</h2><div class="price">GHS 16.50</div><button onclick="openModal('3GB', 16.50)">Buy 3GB</button></div>
+      <div class="card"><h2>4GB</h2><div class="price">GHS 22.00</div><button onclick="openModal('4GB', 22.00)">Buy 4GB</button></div>
+      <div class="card"><h2>5GB</h2><div class="price">GHS 27.50</div><button onclick="openModal('5GB', 27.50)">Buy 5GB</button></div>
+      <div class="card"><h2>6GB</h2><div class="price">GHS 33.00</div><button onclick="openModal('6GB', 33.00)">Buy 6GB</button></div>
+      <div class="card"><h2>7GB</h2><div class="price">GHS 38.50</div><button onclick="openModal('7GB', 38.50)">Buy 7GB</button></div>
+      <div class="card"><h2>8GB</h2><div class="price">GHS 44.00</div><button onclick="openModal('8GB', 44.00)">Buy 8GB</button></div>
+      <div class="card"><h2>9GB</h2><div class="price">GHS 49.50</div><button onclick="openModal('9GB', 49.50)">Buy 9GB</button></div>
+      <div class="card"><h2>10GB</h2><div class="price">GHS 55.00</div><button onclick="openModal('10GB', 55.00)">Buy 10GB</button></div>
+    </div>
   </div>
 
-  <!-- Minimal Checkout Modal (Network + Phone ONLY) -->
   <div class="modal-bg" id="checkoutModal">
     <div class="modal">
       <h3 id="modalTitle">Buy Data Bundle</h3>
@@ -57,38 +66,12 @@
 
   <script>
     const WORKER_URL = "https://sammy-data-api.sammygyamfi03.workers.dev/init-payment";
-    const FALLBACK_EMAIL = "sammygyamfi03@gmail.com"; // Hidden from customer; satisfies Paystack API
-
-    const bundles = [
-      { size: "1GB", price: 5.50 },
-      { size: "2GB", price: 11.00 },
-      { size: "3GB", price: 16.50 },
-      { size: "4GB", price: 22.00 },
-      { size: "5GB", price: 27.50 },
-      { size: "6GB", price: 33.00 },
-      { size: "7GB", price: 38.50 },
-      { size: "8GB", price: 44.00 },
-      { size: "9GB", price: 49.50 },
-      { size: "10GB", price: 55.00 }
-    ];
-
+    const FALLBACK_EMAIL = "sammygyamfi03@gmail.com";
     let selectedBundle = null;
-    const grid = document.getElementById("bundleGrid");
-
-    bundles.forEach(b => {
-      const card = document.createElement("div");
-      card.className = "card";
-      card.innerHTML = `
-        <h2>${b.size}</h2>
-        <div class="price">GHS ${b.price.toFixed(2)}</div>
-        <button onclick="openModal('${b.size}', ${b.price})">Buy ${b.size}</button>
-      `;
-      grid.appendChild(card);
-    });
 
     function openModal(size, price) {
       selectedBundle = { size, price };
-      document.getElementById("modalTitle").textContent = ${size} — GHS ${price.toFixed(2)};
+      document.getElementById("modalTitle").textContent = size + " — GHS " + price.toFixed(2);
       document.getElementById("checkoutModal").style.display = "flex";
     }
 
